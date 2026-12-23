@@ -4,10 +4,10 @@ import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.instrumentation.annotations.WithSpan;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.ExitStatus;
-import org.springframework.batch.core.StepContribution;
 import org.springframework.batch.core.scope.context.ChunkContext;
+import org.springframework.batch.core.step.StepContribution;
 import org.springframework.batch.core.step.tasklet.Tasklet;
-import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.batch.infrastructure.repeat.RepeatStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -60,7 +60,7 @@ public class DeleteJudicialExpiredRecords implements Tasklet {
 
         log.info("Delete Judicial Expired records task starts::");
         Instant startTime = Instant.now();
-        String jobId = contribution.getStepExecution().getJobExecution().getId().toString();
+        String jobId = Long.toString(contribution.getStepExecution().getJobExecution().getId());
         try {
             Integer countEligibleJudicialRecords = getCountEligibleJudicialRecords();
             String judicialLog = String.format("Retrieve Judicial records whose End Time is less than current time."

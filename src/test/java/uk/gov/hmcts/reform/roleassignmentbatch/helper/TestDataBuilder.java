@@ -1,8 +1,7 @@
 package uk.gov.hmcts.reform.roleassignmentbatch.helper;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.ActorIdType;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.Classification;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.GrantType;
@@ -10,6 +9,7 @@ import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.RoleCategory;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.RoleType;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.Status;
 import uk.gov.hmcts.reform.roleassignmentbatch.entities.RoleAssignmentHistory;
+import uk.gov.hmcts.reform.roleassignmentbatch.util.JacksonUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -56,7 +56,7 @@ public class TestDataBuilder {
         InputStream inputStream =
                 TestDataBuilder.class.getClassLoader().getResourceAsStream("attributes.json");
         assert inputStream != null;
-        return new ObjectMapper().readValue(inputStream, new TypeReference<>() {
+        return JacksonUtils.MAPPER.readValue(inputStream, new TypeReference<>() {
         });
     }
 
@@ -64,7 +64,7 @@ public class TestDataBuilder {
         InputStream inputStream =
                 TestDataBuilder.class.getClassLoader().getResourceAsStream("notes.json");
         assert inputStream != null;
-        return new ObjectMapper().readValue(inputStream, new TypeReference<>() {
+        return JacksonUtils.MAPPER.readValue(inputStream, new TypeReference<>() {
         });
     }
 

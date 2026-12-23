@@ -2,16 +2,14 @@ package uk.gov.hmcts.reform.roleassignmentbatch.task;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.junit.MockitoJUnitRunner;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.StepContribution;
-import org.springframework.batch.core.StepExecution;
+import org.springframework.batch.core.job.JobExecution;
 import org.springframework.batch.core.scope.context.ChunkContext;
-import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.batch.core.step.StepContribution;
+import org.springframework.batch.core.step.StepExecution;
+import org.springframework.batch.infrastructure.repeat.RepeatStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.enums.ActorIdType;
@@ -44,7 +42,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
 class DeleteExpiredRecordsTest {
 
     @Mock
@@ -90,7 +87,7 @@ class DeleteExpiredRecordsTest {
                .thenReturn(list);
         when(stepContribution.getStepExecution()).thenReturn(stepExecution);
         when(stepContribution.getStepExecution().getJobExecution()).thenReturn(jobExecution);
-        when(stepContribution.getStepExecution().getJobExecution().getId()).thenReturn(Long.valueOf(1));
+        when(stepContribution.getStepExecution().getJobExecution().getId()).thenReturn(1L);
 
         when(emailService.isMailEnabled()).thenReturn(true);
 
@@ -116,7 +113,7 @@ class DeleteExpiredRecordsTest {
             .thenReturn(list);
         when(stepContribution.getStepExecution()).thenReturn(stepExecution);
         when(stepContribution.getStepExecution().getJobExecution()).thenReturn(jobExecution);
-        when(stepContribution.getStepExecution().getJobExecution().getId()).thenReturn(Long.valueOf(1));
+        when(stepContribution.getStepExecution().getJobExecution().getId()).thenReturn(1L);
 
         when(emailService.isMailEnabled()).thenReturn(false);
 
