@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.roleassignmentbatch.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sendgrid.Request;
 import com.sendgrid.Response;
 import com.sendgrid.SendGrid;
@@ -21,6 +20,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.thymeleaf.ITemplateEngine;
 import org.thymeleaf.context.Context;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.roleassignmentbatch.config.AppConfiguration;
 import uk.gov.hmcts.reform.roleassignmentbatch.domain.model.EmailData;
 
@@ -64,7 +65,7 @@ class EmailServiceImplTest {
     private static final String TEST_SUBJECT = "TEST EMAIL SUBJECT";
     private static final String TEST_CONTENT = "<html/>";
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper mapper = JsonMapper.builder().build();
 
     @MockitoBean
     private SendGrid sendGrid;

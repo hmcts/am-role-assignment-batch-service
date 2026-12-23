@@ -9,11 +9,11 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.JobExecution;
-import org.springframework.batch.core.StepContribution;
-import org.springframework.batch.core.StepExecution;
+import org.springframework.batch.core.job.JobExecution;
 import org.springframework.batch.core.scope.context.ChunkContext;
 import org.springframework.batch.core.scope.context.StepContext;
+import org.springframework.batch.core.step.StepContribution;
+import org.springframework.batch.core.step.StepExecution;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,7 +26,7 @@ import uk.gov.hmcts.reform.roleassignmentbatch.task.DeleteJudicialExpiredRecords
 
 import javax.sql.DataSource;
 
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 @ExtendWith(SerenityJUnit5Extension.class)
@@ -61,9 +61,8 @@ public class JudicialBookingBatchJobIntegrationTest extends BaseTest {
     @BeforeEach
     public void setUp() {
         sut = new DeleteJudicialExpiredRecords(emailService, judicialDataSource, 0);
-        Mockito.when(stepContribution.getStepExecution()).thenReturn(stepExecution);
-        Mockito.when(stepContribution.getStepExecution().getJobExecution()).thenReturn(jobExecution);
-        Mockito.when(stepContribution.getStepExecution().getJobExecution().getId()).thenReturn(Long.valueOf(1));
+        Mockito.when(stepExecution.getJobExecution()).thenReturn(jobExecution);
+        Mockito.when(jobExecution.getId()).thenReturn(1L);
     }
 
     @Test

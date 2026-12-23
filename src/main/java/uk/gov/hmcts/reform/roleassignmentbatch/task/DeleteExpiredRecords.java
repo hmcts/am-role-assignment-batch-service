@@ -15,10 +15,10 @@ import java.util.Map;
 import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.instrumentation.annotations.WithSpan;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.batch.core.StepContribution;
 import org.springframework.batch.core.scope.context.ChunkContext;
+import org.springframework.batch.core.step.StepContribution;
 import org.springframework.batch.core.step.tasklet.Tasklet;
-import org.springframework.batch.repeat.RepeatStatus;
+import org.springframework.batch.infrastructure.repeat.RepeatStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
@@ -55,7 +55,7 @@ public class DeleteExpiredRecords implements Tasklet {
     public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) {
         log.info("Delete Expired records task starts::");
         Instant startTime = Instant.now();
-        String jobId = contribution.getStepExecution().getJobExecution().getId().toString();
+        String jobId = Long.toString(contribution.getStepExecution().getJobExecution().getId());
         int currentRecordsInHistoryTable = emailService.isMailEnabled() ? getCountFromHistoryTable() : 0;
         try {
             List<RoleAssignmentHistory> rah = this.getLiveRecordsFromHistoryTable();
